@@ -1,0 +1,98 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tiny_cyberlab/dialog
+
+    Body of the CyberLab dialog in TinyMCE: ready exercise, mode, title, seed, hints and a live preview.
+
+    @copyright  2026 Boban Blagojević
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * groups - preset groups: label and presets (id, name, selected)
+    * modes - value, label, selected
+    * title - title the teacher set, or empty
+    * seedfixed, seeddynamic - which seed kind is chosen
+    * seedvalue - the fixed seed number
+    * hints - the teacher's own hints, one per line
+
+    Example context (json):
+    {
+        "groups": [{"label": "Cryptography", "presets": [{"id": "caesar-brute", "name": "Break a Caesar cipher", "selected": true}]}],
+        "modes": [{"value": "analyse", "label": "Analyse", "selected": true}],
+        "title": "",
+        "seedfixed": false,
+        "seeddynamic": true,
+        "seedvalue": 1,
+        "hints": ""
+    }
+}}
+<div class="tiny-cyberlab-dialog">
+    <div class="alert alert-danger d-none" data-region="error" role="alert"></div>
+    <div class="tiny-cyberlab-settings">
+        <div class="tiny-cyberlab-field">
+            <label for="tiny-cyberlab-preset">{{#str}}presetlabel, tiny_cyberlab{{/str}}</label>
+            <select class="custom-select form-select" id="tiny-cyberlab-preset" data-setting="preset">
+                {{#groups}}
+                <optgroup label="{{label}}">
+                    {{#presets}}
+                    <option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>
+                    {{/presets}}
+                </optgroup>
+                {{/groups}}
+            </select>
+        </div>
+        <div class="tiny-cyberlab-row">
+            <div class="tiny-cyberlab-field">
+                <label for="tiny-cyberlab-mode">{{#str}}modelabel, tiny_cyberlab{{/str}}</label>
+                <select class="custom-select form-select" id="tiny-cyberlab-mode" data-setting="mode">
+                    {{#modes}}
+                    <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                    {{/modes}}
+                </select>
+            </div>
+            <div class="tiny-cyberlab-field">
+                <label for="tiny-cyberlab-title">{{#str}}titlelabel, tiny_cyberlab{{/str}}</label>
+                <input type="text" class="form-control" id="tiny-cyberlab-title" data-setting="title" value="{{title}}"
+                    placeholder="{{#str}}titlehelp, tiny_cyberlab{{/str}}">
+            </div>
+            <fieldset class="tiny-cyberlab-field">
+                <legend>{{#str}}seedlabel, tiny_cyberlab{{/str}}</legend>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="tiny-cyberlab-seed" id="tiny-cyberlab-seed-dynamic"
+                        data-setting="seed" value="dynamic" {{#seeddynamic}}checked{{/seeddynamic}}>
+                    <label class="form-check-label" for="tiny-cyberlab-seed-dynamic">{{#str}}seed_dynamic, tiny_cyberlab{{/str}}</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="tiny-cyberlab-seed" id="tiny-cyberlab-seed-fixed"
+                        data-setting="seed" value="fixed" {{#seedfixed}}checked{{/seedfixed}}>
+                    <label class="form-check-label" for="tiny-cyberlab-seed-fixed">{{#str}}seed_fixed, tiny_cyberlab{{/str}}</label>
+                </div>
+                <input type="number" min="0" max="2147483647" class="form-control form-control-sm tiny-cyberlab-seednumber"
+                    id="tiny-cyberlab-seedvalue" data-setting="seedvalue" value="{{seedvalue}}"
+                    aria-label="{{#str}}seedvalue, tiny_cyberlab{{/str}}">
+            </fieldset>
+        </div>
+        <div class="tiny-cyberlab-field">
+            <label for="tiny-cyberlab-hints">{{#str}}hintslabel, tiny_cyberlab{{/str}}</label>
+            <textarea class="form-control" id="tiny-cyberlab-hints" data-setting="hints" rows="3">{{hints}}</textarea>
+            <small class="text-muted">{{#str}}hintshelp, tiny_cyberlab{{/str}}</small>
+        </div>
+    </div>
+    <h3 class="h6">{{#str}}previewlabel, tiny_cyberlab{{/str}}</h3>
+    <div class="tiny-cyberlab-preview" data-region="preview"></div>
+</div>

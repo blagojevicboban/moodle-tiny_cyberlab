@@ -1,0 +1,33 @@
+.tiny-cyberlab-modal.modal-dialog {
+    width: 96vw;
+    max-width: 1200px;
+}
+
+.tiny-cyberlab-settings {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.tiny-cyberlab-field legend {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.tiny-cyberlab-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem 1.5rem;
+}
+
+.tiny-cyberlab-seednumber {
+    width: 10rem;
+}
+
+.tiny-cyberlab-preview {
+    min-height: 6rem;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+}
