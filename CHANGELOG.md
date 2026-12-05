@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1 - 2026-12-05 (stable)
+- The embed in the editor is shown as a card with a header, as in CodeLab. The toolbar icon is the lock, the same as the plugin icon.
+
 ## 0.2.0 (2026120304), 2026-12-03
 
 - Phase 3: a dialog to insert and edit exercises. Choose one of the 27 ready exercises, set the mode, title, seed and your
