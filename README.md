@@ -1,5 +1,7 @@
 # CyberLab for TinyMCE (tiny_cyberlab)
 
+**Website:** [CyberLab on CodeLab Edu](https://codelabedu.com/cybersecurity-labs-moodle) · [playground](https://codelabedu.com/play-cyberlab) · [free question packs](https://codelabedu.com/packs)
+
 A TinyMCE button that inserts a CyberLab exercise (cryptography, application security, log and phishing analysis, CTF) into
 any Moodle text. The exercise is shown by the CyberLab filter (`filter_cyberlab`), which this plugin requires.
 
